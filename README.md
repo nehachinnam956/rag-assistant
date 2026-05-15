@@ -77,12 +77,6 @@ streamlit run app.py
 
 ---
 
-## Resume Line
-
-> *"Built a production-grade RAG pipeline using LangChain, FAISS, and Groq — supports multi-document ingestion (PDF + URL), semantic chunking, vector similarity retrieval, and conversational Q&A with source citations."*
-
----
-
 ## Tech Stack
 
 - **LangChain** — document loading, chunking, chain orchestration
