@@ -1,6 +1,6 @@
 # 🧠 RAG Assistant — Chat with PDF + URL
 
-A production-grade Retrieval-Augmented Generation (RAG) system built with **LangChain**, **Groq (Llama 3.3 70B)**, and **FAISS** that lets you chat with any PDF document or website URL.
+A production-grade Retrieval-Augmented Generation (RAG) system built with **LangChain**, **Groq (GPT-OSS 120B)**, and **FAISS** that lets you chat with any PDF document or website URL.
 
 ---
 
@@ -21,7 +21,7 @@ PDF / URL Input
           │ chunks
           ▼
 ┌─────────────────────────┐
-│  Embeddings             │  ← HuggingFace sentence-transformers/all-MiniLM-L6-v2 (free)
+│  Embeddings              │  ← FastEmbed BAAI/bge-small-en-v1.5 (free, local)
 └─────────┬───────────────┘
           │ vectors
           ▼
@@ -31,7 +31,7 @@ PDF / URL Input
           │ relevant chunks
           ▼
 ┌─────────────────────────┐
-│  Groq LLM (Llama 3.3)   │  ← ConversationalRetrievalChain with memory
+│  Groq LLM (GPT-OSS 120B)│  ← ConversationalRetrievalChain with memory
 └─────────┬───────────────┘
           │
           ▼
@@ -39,6 +39,7 @@ PDF / URL Input
 ```
 
 **Key RAG design patterns used:**
+
 - `RecursiveCharacterTextSplitter` with overlap to preserve context across chunks
 - `FAISS` for fast similarity search (top-k retrieval)
 - `ConversationBufferMemory` for multi-turn chat with history
@@ -49,7 +50,7 @@ PDF / URL Input
 
 ## Setup
 
-```bash
+```
 git clone https://github.com/nehachinnam956/rag-assistant
 cd rag-assistant
 pip install -r requirements.txt
@@ -59,9 +60,10 @@ streamlit run app.py
 ```
 
 ### Free API Keys needed:
-| Key | Where | Cost |
-|---|---|---|
-| Groq API Key | [console.groq.com](https://console.groq.com) | Free |
+
+| Key               | Where                                                                    | Cost |
+| ----------------- | ------------------------------------------------------------------------ | ---- |
+| Groq API Key      | [console.groq.com](https://console.groq.com)                             | Free |
 | HuggingFace Token | [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) | Free |
 
 ---
@@ -81,8 +83,8 @@ streamlit run app.py
 
 - **LangChain** — document loading, chunking, chain orchestration
 - **FAISS** — vector similarity search
-- **HuggingFace** — free sentence embeddings (all-MiniLM-L6-v2)
-- **Groq / Llama 3.3 70B** — free LLM for generation
+- **FastEmbed** — free local sentence embeddings (BAAI/bge-small-en-v1.5)
+- **Groq / GPT-OSS 120B** — free LLM for generation
 - **Streamlit** — interactive UI
 
 ---
