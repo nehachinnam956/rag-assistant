@@ -139,9 +139,9 @@ def build_knowledge_base(pdfs, urls, groq_api_key, hf_api_key):
 
     # LLM
     llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
-        temperature=0.2,
-        api_key=groq_api_key,
+    model="openai/gpt-oss-120b",
+    temperature=0.2,
+    api_key=groq_api_key,
     )
 
     # Memory
